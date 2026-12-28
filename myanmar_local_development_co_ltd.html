@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Myanmar Local Development Co. Ltd. | Empowering organizations and individuals</title>
+  <meta name="description" content="Myanmar Local Development Co. Ltd. is a trusted partner for Management Consultancy, Business Support Activities, and Educational Services in Yangon, Myanmar." />
+  <link rel="canonical" href="https://mldc.myan-edu.com/" />
+
+  <!-- Google Fonts: Inter (body/UI) & Libre Baskerville (refined serif matching logo) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: {
+              DEFAULT: '#2C5E1A',
+              dark: '#214713',
+              light: '#3A7823',
+            },
+            leaf: {
+              DEFAULT: '#5EA02C',
+              soft: '#EDF5E6',
+            },
+            skyaccent: {
+              DEFAULT: '#5AB2FF',
+              soft: '#EBF5FF',
+            },
+            gold: {
+              DEFAULT: '#F9D423',
+              soft: '#FEF9E1',
+            },
+            offwhite: '#F8FAF8',
+            charcoal: '#1F2937',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['"Libre Baskerville"', 'Georgia', 'serif'],
+          },
+          boxShadow: {
+            soft: '0 10px 30px -10px rgba(44, 94, 26, 0.12)',
+            card: '0 4px 20px -2px rgba(31, 41, 55, 0.06)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Subtle leaf-inspired decorative background pattern */
+    .hero-pattern {
+      background-image: radial-gradient(rgba(94, 160, 44, 0.10) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    /* Smooth toast transition */
+    #toast {
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+    }
+
+    /* Offset scroll target for sticky navbar */
+    section[id] {
+      scroll-margin-top: 84px;
+    }
+  </style>
+</head>
+<body class="bg-white text-charcoal font-sans antialiased selection:bg-leaf/20 selection:text-forest">
+
+  <!-- ==================== STICKY TOP NAVBAR ==================== -->
+  <header id="navbar" class="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-gray-100 transition-shadow duration-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-4">
+        <!-- Brand Logo -->
+        <a href="#home" class="flex items-center gap-3 group shrink-0" aria-label="Myanmar Local Development Co. Ltd. Home">
+          <!-- Inline SVG 4-Leaf X-Shaped Emblem -->
+          <svg class="w-11 h-11 shrink-0 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+            <!-- Top-Left Leaf: Sky Blue (#5AB2FF) -->
+            <path d="M46 46 C26 44, 12 30, 8 10 C28 12, 44 26, 46 46 Z" fill="#5AB2FF"/>
+            <path d="M45 45 L18 18" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+            <!-- Top-Right Leaf: Fresh Leaf Green (#5EA02C) -->
+            <path d="M54 46 C56 26, 70 12, 92 10 C88 30, 74 44, 54 46 Z" fill="#5EA02C"/>
+            <path d="M55 45 L82 18" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+            <!-- Bottom-Left Leaf: Deep Forest Green (#2C5E1A) -->
+            <path d="M46 54 C44 74, 30 88, 8 90 C12 70, 26 56, 46 54 Z" fill="#2C5E1A"/>
+            <path d="M45 55 L18 82" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
+            <!-- Bottom-Right Leaf: Golden Yellow (#F9D423) -->
+            <path d="M54 54 C74 56, 88 70, 92 90 C70 88, 56 74, 54 54 Z" fill="#F9D423"/>
+            <path d="M55 55 L82 82" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.75"/>
+          </svg>
+          <div class="leading-tight">
+            <span class="block font-serif text-[15px] sm:text-[17px] font-bold text-gray-900 tracking-tight">Myanmar Local</span>
+            <span class="block font-serif text-[15px] sm:text-[17px] font-bold text-gray-900 tracking-tight">Development Co. Ltd.</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-6 lg:gap-7" aria-label="Primary Navigation">
+          <a href="#home" class="text-sm font-medium text-gray-700 hover:text-forest transition-colors">Home</a>
+          <a href="#about" class="text-sm font-medium text-gray-700 hover:text-forest transition-colors">About</a>
+          <a href="#services" class="text-sm font-medium text-gray-700 hover:text-forest transition-colors">Services</a>
+          <a href="#why-us" class="text-sm font-medium text-gray-700 hover:text-forest transition-colors">Our Approach</a>
+          <a href="https://www.myan-edu.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-sm font-medium text-[#1E78C9] hover:text-forest transition-colors">
+            Education Portal
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/>
+            </svg>
+          </a>
+          <a href="#contact" class="text-sm font-medium text-gray-700 hover:text-forest transition-colors">Contact</a>
+          <a href="#contact" class="inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-forest text-white text-sm font-semibold shadow-sm hover:bg-forest-dark focus:outline-none focus:ring-2 focus:ring-forest focus:ring-offset-2 transition-all">
+            Contact Us
+          </a>
+        </nav>
+
+        <!-- Mobile Hamburger Button -->
+        <button id="mobile-menu-btn" type="button" class="md:hidden inline-flex items-center justify-center p-2.5 rounded-lg text-gray-700 hover:bg-offwhite hover:text-forest focus:outline-none focus:ring-2 focus:ring-forest" aria-controls="mobile-menu" aria-expanded="false" aria-label="Toggle navigation menu">
+          <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+          <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 shadow-lg">
+      <div class="px-4 pt-3 pb-5 space-y-1">
+        <a href="#home" class="mobile-link block px-3 py-3 rounded-lg text-base font-medium text-gray-800 hover:bg-offwhite hover:text-forest">Home</a>
+        <a href="#about" class="mobile-link block px-3 py-3 rounded-lg text-base font-medium text-gray-800 hover:bg-offwhite hover:text-forest">About</a>
+        <a href="#services" class="mobile-link block px-3 py-3 rounded-lg text-base font-medium text-gray-800 hover:bg-offwhite hover:text-forest">Services</a>
+        <a href="#why-us" class="mobile-link block px-3 py-3 rounded-lg text-base font-medium text-gray-800 hover:bg-offwhite hover:text-forest">Our Approach</a>
+        <a href="https://www.myan-edu.com" target="_blank" rel="noopener noreferrer" class="mobile-link flex items-center justify-between px-3 py-3 rounded-lg text-base font-medium text-[#1E78C9] hover:bg-skyaccent-soft/60">
+          <span>Education Portal (myan-edu.com)</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/>
+          </svg>
+        </a>
+        <a href="#contact" class="mobile-link block px-3 py-3 rounded-lg text-base font-medium text-gray-800 hover:bg-offwhite hover:text-forest">Contact</a>
+        <div class="pt-3">
+          <a href="#contact" class="mobile-link flex items-center justify-center w-full px-5 py-3 rounded-lg bg-forest text-white font-semibold hover:bg-forest-dark transition-colors">
+            Contact Us
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="home" class="relative overflow-hidden bg-offwhite hero-pattern">
+      <!-- Subtle decorative blurred color orbs derived from the 4-leaf palette -->
+      <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-leaf/10 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-skyaccent/15 blur-3xl"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <!-- Hero Copy -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-gray-200/80 shadow-sm">
+              <span class="w-2.5 h-2.5 rounded-full bg-leaf"></span>
+              <span class="text-xs font-semibold uppercase tracking-wider text-forest">Yangon, Myanmar • Trusted Local Partner</span>
+            </div>
+
+            <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 leading-[1.2] tracking-tight">
+              Empowering organizations and individuals for the next generations.
+            </h1>
+
+            <p class="text-base sm:text-lg text-gray-600 leading-relaxed max-w-2xl">
+              <strong class="font-semibold text-gray-800">Myanmar Local Development Co. Ltd.</strong> is a trusted partner for
+              <span class="text-forest font-medium">Management Consultancy</span>,
+              <span class="text-forest font-medium">Business Support Activities</span>, and
+              <span class="text-forest font-medium">Educational Services</span> — helping startups, SMEs, NGOs, and learning communities grow with clarity and purpose.
+            </p>
+
+            <!-- Primary & Secondary CTAs -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+              <a href="#contact" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-forest text-white font-semibold shadow-soft hover:bg-forest-dark focus:outline-none focus:ring-2 focus:ring-forest focus:ring-offset-2 transition-all">
+                Contact Us
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+                </svg>
+              </a>
+              <a href="#services" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-white text-forest font-semibold border border-forest/25 hover:border-forest hover:bg-leaf-soft/50 transition-all">
+                Explore Services
+              </a>
+            </div>
+
+            <!-- Subtle color legend strip -->
+            <div class="flex flex-wrap items-center gap-x-6 gap-y-2 pt-4 text-xs font-medium text-gray-500">
+              <span class="inline-flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-sm bg-forest"></span>Management Consultancy</span>
+              <span class="inline-flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-sm bg-leaf"></span>Business Support</span>
+              <span class="inline-flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-sm bg-skyaccent"></span>Educational Services</span>
+            </div>
+          </div>
+
+          <!-- Hero Visual Graphic -->
+          <div class="lg:col-span-5 flex justify-center">
+            <div class="relative w-full max-w-md bg-white rounded-3xl p-8 sm:p-10 shadow-soft border border-gray-100">
+              <!-- Corner accents -->
+              <div class="absolute top-0 right-0 w-24 h-24 bg-gold/15 rounded-bl-full rounded-tr-3xl"></div>
+              <div class="absolute bottom-0 left-0 w-20 h-20 bg-skyaccent/10 rounded-tr-full rounded-bl-3xl"></div>
+
+              <div class="relative flex flex-col items-center text-center">
+                <!-- Large decorative 4-leaf emblem -->
+                <svg class="w-32 h-32 sm:w-36 sm:h-36 mb-6 drop-shadow-sm" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M46 46 C26 44, 12 30, 8 10 C28 12, 44 26, 46 46 Z" fill="#5AB2FF"/>
+                  <path d="M45 45 L18 18" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+                  <path d="M54 46 C56 26, 70 12, 92 10 C88 30, 74 44, 54 46 Z" fill="#5EA02C"/>
+                  <path d="M55 45 L82 18" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+                  <path d="M46 54 C44 74, 30 88, 8 90 C12 70, 26 56, 46 54 Z" fill="#2C5E1A"/>
+                  <path d="M45 55 L18 82" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
+                  <path d="M54 54 C74 56, 88 70, 92 90 C70 88, 56 74, 54 54 Z" fill="#F9D423"/>
+                  <path d="M55 55 L82 82" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.75"/>
+                </svg>
+
+                <h2 class="font-serif text-xl font-bold text-gray-900">Sustainable Local Growth</h2>
+                <p class="mt-2 text-sm text-gray-600 leading-relaxed">
+                  Bridging practical management expertise, reliable operational support, and contextual education across Myanmar.
+                </p>
+
+                <div class="mt-6 pt-6 border-t border-gray-100 w-full grid grid-cols-3 gap-3 text-center">
+                  <div class="p-2 rounded-xl bg-offwhite">
+                    <div class="text-sm font-bold text-forest">Strategy</div>
+                    <div class="text-[11px] text-gray-500 mt-0.5">Consultancy</div>
+                  </div>
+                  <div class="p-2 rounded-xl bg-offwhite">
+                    <div class="text-sm font-bold text-leaf">Support</div>
+                    <div class="text-[11px] text-gray-500 mt-0.5">Operations</div>
+                  </div>
+                  <div class="p-2 rounded-xl bg-offwhite">
+                    <div class="text-sm font-bold text-[#257BC9]">Learning</div>
+                    <div class="text-[11px] text-gray-500 mt-0.5">Education</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABOUT US SECTION ==================== -->
+    <section id="about" class="py-20 sm:py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <!-- Mission & Vision -->
+          <div class="lg:col-span-6 space-y-6">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-leaf">About Us</span>
+              <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-bold text-gray-900 leading-tight">
+                Committed to Sustainable Local Development
+              </h2>
+            </div>
+
+            <p class="text-gray-600 leading-relaxed text-base">
+              Based in North Dagon Township, Yangon, <strong class="text-gray-800">Myanmar Local Development Co. Ltd.</strong> partners with startups, small and medium enterprises (SMEs), non-governmental organizations (NGOs), and educational communities to build resilient foundations for long-term success.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+              <div class="p-5 rounded-2xl bg-offwhite border border-gray-100">
+                <h3 class="font-serif text-base font-bold text-forest flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-forest"></span> Our Mission
+                </h3>
+                <p class="mt-2 text-sm text-gray-600 leading-relaxed">
+                  To deliver practical consultancy, dependable business support, and relevant educational programs that strengthen local institutions and people.
+                </p>
+              </div>
+              <div class="p-5 rounded-2xl bg-offwhite border border-gray-100">
+                <h3 class="font-serif text-base font-bold text-forest flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-skyaccent"></span> Our Vision
+                </h3>
+                <p class="mt-2 text-sm text-gray-600 leading-relaxed">
+                  A thriving generation of capable Myanmar organizations and individuals equipped to lead with integrity and create lasting community impact.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3 Core Values -->
+          <div class="lg:col-span-6 space-y-4">
+            <h3 class="text-sm font-bold uppercase tracking-wider text-gray-500 mb-2">Our Core Values</h3>
+
+            <!-- Value 1: Integrity -->
+            <div class="flex items-start gap-4 p-5 rounded-2xl bg-white border border-gray-100 shadow-card hover:border-forest/30 transition-colors">
+              <div class="shrink-0 w-12 h-12 rounded-xl bg-forest/10 text-forest flex items-center justify-center">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>
+                </svg>
+              </div>
+              <div>
+                <h4 class="text-lg font-bold text-gray-900">Integrity</h4>
+                <p class="mt-1 text-sm text-gray-600 leading-relaxed">
+                  We uphold transparency, accountability, and ethical stewardship in every advisory engagement, administrative process, and learning partnership.
+                </p>
+              </div>
+            </div>
+
+            <!-- Value 2: Sustainability -->
+            <div class="flex items-start gap-4 p-5 rounded-2xl bg-white border border-gray-100 shadow-card hover:border-leaf/40 transition-colors">
+              <div class="shrink-0 w-12 h-12 rounded-xl bg-leaf-soft text-leaf flex items-center justify-center">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"/>
+                </svg>
+              </div>
+              <div>
+                <h4 class="text-lg font-bold text-gray-900">Sustainability</h4>
+                <p class="mt-1 text-sm text-gray-600 leading-relaxed">
+                  We focus on solutions built to last—creating systems, workflows, and skills that continue delivering value well beyond our initial engagement.
+                </p>
+              </div>
+            </div>
+
+            <!-- Value 3: Empowerment -->
+            <div class="flex items-start gap-4 p-5 rounded-2xl bg-white border border-gray-100 shadow-card hover:border-gold/60 transition-colors">
+              <div class="shrink-0 w-12 h-12 rounded-xl bg-gold-soft text-[#9E7B00] flex items-center justify-center">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.59 14.37a6 6 0 01-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 006.16-12.12A14.98 14.98 0 009.631 8.41m5.96 5.96a14.926 14.926 0 01-5.841 2.58m-.119-8.54a6 6 0 00-7.381 5.84h4.8m2.581-5.84a14.927 14.927 0 00-2.58 5.84m2.699 2.7c-.103.021-.207.041-.311.06a15.09 15.09 0 01-2.448-2.448 14.9 14.9 0 01.06-.312m-2.24 2.39a4.493 4.493 0 00-1.757 4.306 4.493 4.493 0 004.306-1.758M16.5 9a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z"/>
+                </svg>
+              </div>
+              <div>
+                <h4 class="text-lg font-bold text-gray-900">Empowerment</h4>
+                <p class="mt-1 text-sm text-gray-600 leading-relaxed">
+                  We equip teams, founders, educators, and learners with practical knowledge and confidence to shape the future for the next generations.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SERVICES SECTION (3 PILLARS) ==================== -->
+    <section id="services" class="py-20 sm:py-24 bg-offwhite">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mx-auto text-center mb-14">
+          <span class="text-xs font-bold uppercase tracking-widest text-leaf">Our Services</span>
+          <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-bold text-gray-900">
+            Three Pillars of Impact
+          </h2>
+          <p class="mt-3 text-gray-600 text-base">
+            Integrated solutions tailored for startups, SMEs, NGOs, and educational institutions across Myanmar.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-7 lg:gap-8">
+          <!-- Service 1: Management Consultancy (Forest Green accent) -->
+          <article class="flex flex-col bg-white rounded-2xl border border-gray-100 shadow-card overflow-hidden hover:-translate-y-1 transition-all duration-300">
+            <div class="h-1.5 bg-forest"></div>
+            <div class="p-7 flex-1 flex flex-col">
+              <div class="w-12 h-12 rounded-xl bg-forest/10 text-forest flex items-center justify-center mb-5">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/>
+                </svg>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-gray-900">Management Consultancy</h3>
+              <p class="mt-2.5 text-sm text-gray-600 leading-relaxed">
+                Strategic guidance to help organizations align vision, structure, and operations for sustainable growth.
+              </p>
+              <ul class="mt-5 space-y-2.5 text-sm text-gray-700 flex-1">
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 text-forest shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                  Strategic planning
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 text-forest shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                  Organizational development
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 text-forest shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                  Operations &amp; process improvement
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 text-forest shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                  Leadership advisory
+                </li>
+              </ul>
+              <div class="mt-7 pt-5 border-t border-gray-100">
+                <a href="#contact" data-service="Management Consultancy" class="service-cta inline-flex items-center gap-1.5 text-sm font-semibold text-forest hover:text-forest-dark group">
+                  Contact Us
+                  <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Service 2: Business Support Activities (Leaf Green accent) -->
+          <article class="flex flex-col bg-white rounded-2xl border border-gray-100 shadow-card overflow-hidden hover:-translate-y-1 transition-all duration-300">
+            <div class="h-1.5 bg-leaf"></div>
+            <div class="p-7 flex-1 flex flex-col">
+              <div class="w-12 h-12 rounded-xl bg-leaf-soft text-leaf flex items-center justify-center mb-5">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 00.75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 00-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0112 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 01-.673-.38m0 0A2.18 2.18 0 013 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 013.413-.387m7.5 0V5.25A2.25 2.25 0 0013.5 3h-3a2.25 2.25 0 00-2.25 2.25v.894m7.5 0a48.667 48.667 0 00-7.5 0"/>
+                </svg>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-gray-900">Business Support Activities</h3>
+              <p class="mt-2.5 text-sm text-gray-600 leading-relaxed">
+                Dependable back-office and coordination services so your team can stay focused on core mission delivery.
+              </p>
+              <ul class="mt-5 space-y-2.5 text-sm text-gray-700 flex-1">
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 text-leaf shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                  Administrative &amp; operational support
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 text-leaf shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                  Project coordination
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 text-leaf shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                  Compliance &amp; documentation assistance
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 text-leaf shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                  Startup setup guidance
+                </li>
+              </ul>
+              <div class="mt-7 pt-5 border-t border-gray-100">
+                <a href="#contact" data-service="Business Support Activities" class="service-cta inline-flex items-center gap-1.5 text-sm font-semibold text-forest hover:text-forest-dark group">
+                  Contact Us
+                  <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Service 3: Educational Services (Sky Blue accent) -->
+          <article class="flex flex-col bg-white rounded-2xl border border-gray-100 shadow-card overflow-hidden hover:-translate-y-1 transition-all duration-300">
+            <div class="h-1.5 bg-skyaccent"></div>
+            <div class="p-7 flex-1 flex flex-col">
+              <div class="w-12 h-12 rounded-xl bg-skyaccent-soft text-[#1E78C9] flex items-center justify-center mb-5">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5"/>
+                </svg>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-gray-900">Educational Services</h3>
+              <p class="mt-2.5 text-sm text-gray-600 leading-relaxed">
+                Locally relevant learning programs and training resources built to empower teams, educators, and learners.
+              </p>
+              <ul class="mt-5 space-y-2.5 text-sm text-gray-700 flex-1">
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 text-[#1E78C9] shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                  Contextual curriculum design
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 text-[#1E78C9] shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                  Workshops &amp; capacity building
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 text-[#1E78C9] shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                  Corporate &amp; staff training
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 text-[#1E78C9] shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                  Bilingual learning resources
+                </li>
+              </ul>
+              <div class="mt-7 pt-5 border-t border-gray-100 space-y-3">
+                <a href="https://www.myan-edu.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-xl bg-skyaccent-soft text-[#1E78C9] text-sm font-semibold hover:bg-skyaccent hover:text-white transition-all group">
+                  Visit Education Portal (myan-edu.com)
+                  <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/>
+                  </svg>
+                </a>
+                <a href="#contact" data-service="Educational Services" class="service-cta inline-flex items-center gap-1.5 text-sm font-semibold text-forest hover:text-forest-dark group">
+                  Inquire via Contact Form
+                  <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== WHY CHOOSE US / APPROACH ==================== -->
+    <section id="why-us" class="py-20 sm:py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mx-auto text-center mb-14">
+          <span class="text-xs font-bold uppercase tracking-widest text-leaf">Our Approach</span>
+          <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-bold text-gray-900">
+            How We Partner With You
+          </h2>
+          <p class="mt-3 text-gray-600 text-base">
+            A clear, collaborative four-step workflow designed around real local context and measurable progress.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Step 1 -->
+          <div class="relative p-6 rounded-2xl bg-offwhite border border-gray-100 hover:shadow-card transition-shadow">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-skyaccent text-white font-bold text-sm mb-4">01</span>
+            <h3 class="font-serif text-lg font-bold text-gray-900">Assess</h3>
+            <p class="mt-2 text-sm text-gray-600 leading-relaxed">
+              We listen closely to understand your goals, challenges, organizational culture, and local operating context.
+            </p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="relative p-6 rounded-2xl bg-offwhite border border-gray-100 hover:shadow-card transition-shadow">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-leaf text-white font-bold text-sm mb-4">02</span>
+            <h3 class="font-serif text-lg font-bold text-gray-900">Design</h3>
+            <p class="mt-2 text-sm text-gray-600 leading-relaxed">
+              Together, we craft practical strategies, streamlined workflows, or tailored curricula aligned with your capacity.
+            </p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="relative p-6 rounded-2xl bg-offwhite border border-gray-100 hover:shadow-card transition-shadow">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-forest text-white font-bold text-sm mb-4">03</span>
+            <h3 class="font-serif text-lg font-bold text-gray-900">Implement</h3>
+            <p class="mt-2 text-sm text-gray-600 leading-relaxed">
+              We work side-by-side with your team through hands-on execution, coordination, training, and ongoing review.
+            </p>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="relative p-6 rounded-2xl bg-offwhite border border-gray-100 hover:shadow-card transition-shadow">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-gold text-gray-900 font-bold text-sm mb-4">04</span>
+            <h3 class="font-serif text-lg font-bold text-gray-900">Empower</h3>
+            <p class="mt-2 text-sm text-gray-600 leading-relaxed">
+              We transfer tools, documentation, and know-how so your people can sustain growth independently over time.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT US SECTION ==================== -->
+    <section id="contact" class="py-20 sm:py-24 bg-offwhite border-t border-gray-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mx-auto text-center mb-14">
+          <span class="text-xs font-bold uppercase tracking-widest text-leaf">Contact Us</span>
+          <h2 class="mt-2 font-serif text-3xl sm:text-4xl font-bold text-gray-900">
+            Let’s Build Together
+          </h2>
+          <p class="mt-3 text-gray-600 text-base">
+            Have a question about our consultancy, business support, or educational services? Reach out to our team in Yangon.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          <!-- Left Column: Contact Details Card -->
+          <div class="lg:col-span-5 bg-forest text-white rounded-3xl p-8 sm:p-10 shadow-soft relative overflow-hidden">
+            <!-- Subtle decorative circle -->
+            <div class="pointer-events-none absolute -bottom-16 -right-16 w-48 h-48 rounded-full bg-white/5"></div>
+            <div class="pointer-events-none absolute -top-12 -left-12 w-36 h-36 rounded-full bg-leaf/20"></div>
+
+            <div class="relative space-y-8">
+              <div>
+                <h3 class="font-serif text-2xl font-bold">Contact Information</h3>
+                <p class="mt-2 text-sm text-white/80 leading-relaxed">
+                  Connect with Myanmar Local Development Co. Ltd. directly via email, phone, or by visiting our office.
+                </p>
+              </div>
+
+              <div class="space-y-6">
+                <!-- Business Emails -->
+                <div class="flex items-start gap-4">
+                  <div class="shrink-0 w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-gold">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/>
+                    </svg>
+                  </div>
+                  <div class="text-sm">
+                    <div class="font-semibold text-white/70 uppercase tracking-wider text-[11px]">Business Emails</div>
+                    <a href="mailto:bldc.my.mdelacruz@gmail.com" class="block mt-1 text-white font-medium hover:text-gold transition-colors break-all">
+                      bldc.my.mdelacruz@gmail.com
+                    </a>
+                    <a href="mailto:bldc.mdelacruz@myan-edu.com" class="block mt-1 text-white font-medium hover:text-gold transition-colors break-all">
+                      bldc.mdelacruz@myan-edu.com
+                    </a>
+                  </div>
+                </div>
+
+                <!-- Phone -->
+                <div class="flex items-start gap-4">
+                  <div class="shrink-0 w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-skyaccent">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/>
+                    </svg>
+                  </div>
+                  <div class="text-sm">
+                    <div class="font-semibold text-white/70 uppercase tracking-wider text-[11px]">Phone</div>
+                    <a href="tel:+959970893599" class="block mt-1 text-white font-medium hover:text-gold transition-colors">
+                      +959970893599
+                    </a>
+                  </div>
+                </div>
+
+                <!-- Office Address -->
+                <div class="flex items-start gap-4">
+                  <div class="shrink-0 w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-[#A9E37B]">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/>
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/>
+                    </svg>
+                  </div>
+                  <div class="text-sm">
+                    <div class="font-semibold text-white/70 uppercase tracking-wider text-[11px]">Office Address</div>
+                    <address class="not-italic mt-1 text-white/95 leading-relaxed">
+                      Unit 203, Bldg BB-1, Bo Ba Htoo Housing Phase 3,<br/>
+                      48 Ward, North Dagon Township,<br/>
+                      Yangon 11421
+                    </address>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Contact Form -->
+          <div class="lg:col-span-7 bg-white rounded-3xl p-8 sm:p-10 shadow-card border border-gray-100">
+            <h3 class="font-serif text-xl font-bold text-gray-900">Send Us a Message</h3>
+            <p class="mt-1 text-sm text-gray-500">Fill out the form below and we will get back to you promptly.</p>
+
+            <!-- Inline status banner (success / error) -->
+            <div id="form-status" role="alert" class="hidden mt-5 rounded-xl p-4 text-sm border"></div>
+
+            <form id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" class="mt-6 space-y-5" novalidate>
+              <!-- Formspree metadata & spam protection -->
+              <input type="hidden" name="_subject" value="New Inquiry from Myanmar Local Development Co. Ltd. Website" />
+              <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <!-- Full Name -->
+                <div>
+                  <label for="fullName" class="block text-sm font-semibold text-gray-700 mb-1.5">Full Name <span class="text-red-500">*</span></label>
+                  <input type="text" id="fullName" name="name" required placeholder="e.g., Aung Kyaw"
+                    class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-forest/30 focus:border-forest transition" />
+                  <p class="error-msg hidden mt-1 text-xs text-red-600">Please enter your full name.</p>
+                </div>
+
+                <!-- Email Address -->
+                <div>
+                  <label for="email" class="block text-sm font-semibold text-gray-700 mb-1.5">Email Address <span class="text-red-500">*</span></label>
+                  <input type="email" id="email" name="email" required placeholder="you@organization.com"
+                    class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-forest/30 focus:border-forest transition" />
+                  <p class="error-msg hidden mt-1 text-xs text-red-600">Please enter a valid email address.</p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <!-- Phone Number -->
+                <div>
+                  <label for="phone" class="block text-sm font-semibold text-gray-700 mb-1.5">Phone / Viber / WhatsApp</label>
+                  <input type="tel" id="phone" name="phone" placeholder="e.g., +959..."
+                    class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-forest/30 focus:border-forest transition" />
+                </div>
+
+                <!-- Service of Interest -->
+                <div>
+                  <label for="service" class="block text-sm font-semibold text-gray-700 mb-1.5">Service of Interest <span class="text-red-500">*</span></label>
+                  <select id="service" name="service" required
+                    class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-white text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-forest/30 focus:border-forest transition">
+                    <option value="Management Consultancy">Management Consultancy</option>
+                    <option value="Business Support Activities">Business Support Activities</option>
+                    <option value="Educational Services">Educational Services</option>
+                    <option value="General Inquiry">General Inquiry</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Message -->
+              <div>
+                <label for="message" class="block text-sm font-semibold text-gray-700 mb-1.5">Message <span class="text-red-500">*</span></label>
+                <textarea id="message" name="message" rows="4" required placeholder="Tell us briefly about your needs or how we can help..."
+                  class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-forest/30 focus:border-forest transition resize-y"></textarea>
+                <p class="error-msg hidden mt-1 text-xs text-red-600">Please enter a brief message.</p>
+              </div>
+
+              <!-- Submit Button -->
+              <div class="pt-1 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <button id="submit-btn" type="submit" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-forest text-white text-sm font-semibold shadow-soft hover:bg-forest-dark focus:outline-none focus:ring-2 focus:ring-forest focus:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed transition-all">
+                  <span id="submit-btn-text">Send Message</span>
+                  <svg id="submit-btn-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5"/>
+                  </svg>
+                </button>
+                <span class="text-xs text-gray-400">Powered by Formspree • Direct inbox delivery</span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-forest text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10">
+        <!-- Brand Column -->
+        <div class="md:col-span-5 space-y-4">
+          <div class="flex items-center gap-3">
+            <!-- Inline SVG Logo Mark on subtle light badge for clear contrast -->
+            <div class="bg-white rounded-xl p-1.5 shadow-sm shrink-0">
+              <svg class="w-9 h-9" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M46 46 C26 44, 12 30, 8 10 C28 12, 44 26, 46 46 Z" fill="#5AB2FF"/>
+                <path d="M45 45 L18 18" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+                <path d="M54 46 C56 26, 70 12, 92 10 C88 30, 74 44, 54 46 Z" fill="#5EA02C"/>
+                <path d="M55 45 L82 18" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+                <path d="M46 54 C44 74, 30 88, 8 90 C12 70, 26 56, 46 54 Z" fill="#2C5E1A"/>
+                <path d="M45 55 L18 82" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
+                <path d="M54 54 C74 56, 88 70, 92 90 C70 88, 56 74, 54 54 Z" fill="#F9D423"/>
+                <path d="M55 55 L82 82" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.75"/>
+              </svg>
+            </div>
+            <div class="leading-tight">
+              <span class="block font-serif text-base font-bold">Myanmar Local</span>
+              <span class="block font-serif text-base font-bold">Development Co. Ltd.</span>
+            </div>
+          </div>
+          <p class="text-sm text-white/80 max-w-sm leading-relaxed">
+            Empowering organizations and individuals for the next generations.
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="md:col-span-3">
+          <h4 class="text-xs font-bold uppercase tracking-widest text-gold mb-4">Quick Links</h4>
+          <ul class="space-y-2.5 text-sm text-white/85">
+            <li><a href="#home" class="hover:text-white transition-colors">Home</a></li>
+            <li><a href="#about" class="hover:text-white transition-colors">About Us</a></li>
+            <li><a href="#services" class="hover:text-white transition-colors">Services</a></li>
+            <li><a href="#why-us" class="hover:text-white transition-colors">Our Approach</a></li>
+            <li>
+              <a href="https://www.myan-edu.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-skyaccent hover:text-white transition-colors">
+                Education Portal (myan-edu.com)
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/>
+                </svg>
+              </a>
+            </li>
+            <li><a href="#contact" class="hover:text-white transition-colors">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact Summary -->
+        <div class="md:col-span-4">
+          <h4 class="text-xs font-bold uppercase tracking-widest text-gold mb-4">Contact</h4>
+          <div class="space-y-2 text-sm text-white/85">
+            <p><a href="mailto:bldc.my.mdelacruz@gmail.com" class="hover:text-white transition-colors">bldc.my.mdelacruz@gmail.com</a></p>
+            <p><a href="mailto:bldc.mdelacruz@myan-edu.com" class="hover:text-white transition-colors">bldc.mdelacruz@myan-edu.com</a></p>
+            <p><a href="tel:+959970893599" class="hover:text-white transition-colors">+959970893599</a></p>
+            <p class="text-white/75 leading-relaxed pt-1">
+              Unit 203, Bldg BB-1, Bo Ba Htoo Housing Phase 3, 48 Ward, North Dagon Township, Yangon 11421
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-12 pt-6 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/75">
+        <p>© 2026 Myanmar Local Development Co. Ltd. (mldc.myan-edu.com). All rights reserved.</p>
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-skyaccent"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-leaf"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-gold"></span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== CONFIRMATION TOAST ==================== -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 max-w-sm w-[calc(100%-3rem)] bg-white border border-leaf/40 shadow-soft rounded-2xl p-4 flex items-start gap-3 opacity-0 translate-y-6 pointer-events-none">
+    <div id="toast-icon-wrap" class="shrink-0 w-9 h-9 rounded-full bg-leaf-soft text-forest flex items-center justify-center">
+      <svg id="toast-icon-success" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/>
+      </svg>
+      <svg id="toast-icon-error" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/>
+      </svg>
+    </div>
+    <div class="flex-1 text-sm">
+      <p id="toast-title" class="font-bold text-gray-900">Message sent</p>
+      <p id="toast-message" class="text-gray-600 mt-0.5 leading-snug">
+        Thank you for reaching out. Our team will get back to you shortly.
+      </p>
+    </div>
+    <button id="toast-close" type="button" class="text-gray-400 hover:text-gray-700 p-1" aria-label="Close notification">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    (function () {
+      // Sticky navbar shadow on scroll
+      const navbar = document.getElementById('navbar');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 12) {
+          navbar.classList.add('shadow-sm');
+        } else {
+          navbar.classList.remove('shadow-sm');
+        }
+      });
+
+      // Mobile menu toggle
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('icon-open');
+      const iconClose = document.getElementById('icon-close');
+
+      function setMenuState(open) {
+        mobileMenu.classList.toggle('hidden', !open);
+        iconOpen.classList.toggle('hidden', open);
+        iconClose.classList.toggle('hidden', !open);
+        mobileBtn.setAttribute('aria-expanded', String(open));
+      }
+
+      mobileBtn.addEventListener('click', () => {
+        const isClosed = mobileMenu.classList.contains('hidden');
+        setMenuState(isClosed);
+      });
+
+      document.querySelectorAll('.mobile-link').forEach((link) => {
+        link.addEventListener('click', () => setMenuState(false));
+      });
+
+      // Pre-select service in the Contact Form when clicking a Service card's "Contact Us" link
+      const serviceSelect = document.getElementById('service');
+      document.querySelectorAll('.service-cta').forEach((cta) => {
+        cta.addEventListener('click', () => {
+          const chosenService = cta.getAttribute('data-service');
+          if (chosenService && serviceSelect) {
+            serviceSelect.value = chosenService;
+          }
+        });
+      });
+
+      // Toast notification helpers
+      const toast = document.getElementById('toast');
+      const toastTitle = document.getElementById('toast-title');
+      const toastMsg = document.getElementById('toast-message');
+      const toastClose = document.getElementById('toast-close');
+      const toastIconWrap = document.getElementById('toast-icon-wrap');
+      const toastIconSuccess = document.getElementById('toast-icon-success');
+      const toastIconError = document.getElementById('toast-icon-error');
+      let toastTimer;
+
+      function showToast(title, text, isError = false) {
+        toastTitle.textContent = title;
+        toastMsg.textContent = text;
+
+        toast.classList.toggle('border-leaf/40', !isError);
+        toast.classList.toggle('border-red-300', isError);
+        toastIconWrap.classList.toggle('bg-leaf-soft', !isError);
+        toastIconWrap.classList.toggle('text-forest', !isError);
+        toastIconWrap.classList.toggle('bg-red-50', isError);
+        toastIconWrap.classList.toggle('text-red-600', isError);
+        toastIconSuccess.classList.toggle('hidden', isError);
+        toastIconError.classList.toggle('hidden', !isError);
+
+        toast.classList.remove('opacity-0', 'translate-y-6', 'pointer-events-none');
+        toast.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(hideToast, 6500);
+      }
+
+      function hideToast() {
+        toast.classList.add('opacity-0', 'translate-y-6', 'pointer-events-none');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }
+
+      toastClose.addEventListener('click', hideToast);
+
+      // Client-side form validation & Formspree AJAX submission
+      const form = document.getElementById('contact-form');
+      const formStatus = document.getElementById('form-status');
+      const submitBtn = document.getElementById('submit-btn');
+      const submitBtnText = document.getElementById('submit-btn-text');
+      const fullName = document.getElementById('fullName');
+      const email = document.getElementById('email');
+      const message = document.getElementById('message');
+
+      function setFieldError(input, hasError) {
+        const errEl = input.parentElement.querySelector('.error-msg');
+        if (errEl) {
+          errEl.classList.toggle('hidden', !hasError);
+        }
+        input.classList.toggle('border-red-400', hasError);
+        input.classList.toggle('border-gray-200', !hasError);
+      }
+
+      function setFormStatus(text, isError = false) {
+        formStatus.textContent = text;
+        formStatus.className = isError
+          ? 'mt-5 rounded-xl p-4 text-sm border border-red-200 bg-red-50 text-red-700'
+          : 'mt-5 rounded-xl p-4 text-sm border border-leaf/30 bg-leaf-soft text-forest';
+      }
+
+      function clearFormStatus() {
+        formStatus.className = 'hidden mt-5 rounded-xl p-4 text-sm border';
+        formStatus.textContent = '';
+      }
+
+      function isValidEmail(val) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val.trim());
+      }
+
+      [fullName, email, message].forEach((field) => {
+        field.addEventListener('input', () => setFieldError(field, false));
+      });
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        clearFormStatus();
+
+        const nameInvalid = fullName.value.trim().length < 2;
+        const emailInvalid = !isValidEmail(email.value);
+        const messageInvalid = message.value.trim().length < 5;
+
+        setFieldError(fullName, nameInvalid);
+        setFieldError(email, emailInvalid);
+        setFieldError(message, messageInvalid);
+
+        if (nameInvalid || emailInvalid || messageInvalid) {
+          return;
+        }
+
+        const endpoint = form.getAttribute('action') || '';
+        const senderName = fullName.value.trim();
+        const selectedService = serviceSelect.value;
+
+        // Guard against submitting to the unconfigured placeholder endpoint
+        if (!endpoint || endpoint.includes('YOUR_FORM_ID')) {
+          const msg = 'Formspree is not configured yet. Please replace YOUR_FORM_ID in the form action with your real Formspree form ID.';
+          setFormStatus(msg, true);
+          showToast('Formspree setup needed', msg, true);
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtnText.textContent = 'Sending...';
+
+        try {
+          const response = await fetch(endpoint, {
+            method: 'POST',
+            body: new FormData(form),
+            headers: {
+              Accept: 'application/json',
+            },
+          });
+
+          if (response.ok) {
+            const successMsg = `Thank you, ${senderName}! Your inquiry regarding "${selectedService}" has been sent successfully.`;
+            setFormStatus(successMsg, false);
+            showToast('Message sent', successMsg, false);
+            form.reset();
+          } else {
+            let errorMsg = 'Unable to send your message right now. Please try again or email us directly at bldc.mdelacruz@myan-edu.com.';
+            try {
+              const data = await response.json();
+              if (data && Array.isArray(data.errors) && data.errors.length > 0) {
+                errorMsg = data.errors.map((err) => err.message).join(', ');
+              }
+            } catch (_) {
+              // Keep fallback message if response body is not JSON
+            }
+            setFormStatus(errorMsg, true);
+            showToast('Submission failed', errorMsg, true);
+          }
+        } catch (_) {
+          const netErr = 'Network error while sending your message. Please check your connection and try again.';
+          setFormStatus(netErr, true);
+          showToast('Network error', netErr, true);
+        } finally {
+          submitBtn.disabled = false;
+          submitBtnText.textContent = 'Send Message';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
